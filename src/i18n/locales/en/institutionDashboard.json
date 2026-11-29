@@ -2000,6 +2000,252 @@
                 "invites": "Private invitations to providers",
                 "badge": "“Active subscriber” badge on your profile"
             }
+        },
+        "trial": {
+            "title": "Subscription",
+            "bannerTitle": "Your free month is active until {{date}}",
+            "bannerDesc": "All features unlocked without limits — {{days}} left",
+            "days_one": "1 day",
+            "days_other": "{{count}} days",
+            "progress": "Free month progress",
+            "progressCount": "{{day}} of {{total}} days",
+            "compareTitle": "What happens after the free month?",
+            "cols": {
+                "feature": "Feature",
+                "free": "Without a plan",
+                "plan": "Institution plan"
+            },
+            "rows": {
+                "tenders": {
+                    "label": "Publishing new tenders",
+                    "free": "Not available",
+                    "plan": "Unlimited"
+                },
+                "invites": {
+                    "label": "Private invitations to providers"
+                },
+                "badge": {
+                    "label": "“Active subscriber” badge"
+                }
+            },
+            "planTitle": "Institution plan",
+            "price": "₪{{price}}",
+            "perMonth": "/ month · tax included",
+            "subscribe": "Subscribe now",
+            "subscribeNote": "Your paid plan starts after the free month ends, and you can cancel anytime.",
+            "expired": {
+                "title": "Your free month ended on {{date}}",
+                "desc": "Your ongoing tenders continue: answering clarifications, evaluating offers, awarding and following projects. Publishing a new tender or inviting providers requires the institution plan.",
+                "locked": "Publishing new tenders and inviting providers are for subscribers only. Your drafts are saved.",
+                "badge": "Free month ended",
+                "features": {
+                    "tenders": "Unlimited tender publishing",
+                    "badge": "“Active subscriber” badge on your profile",
+                    "invites": "Private invitations to providers",
+                    "without": "Without a plan: ongoing tenders only"
+                }
+            }
+        },
+        "trialEndedNotice": {
+            "title": "Your free month has ended",
+            "body": "Your published tenders and ongoing contracts continue. To publish new tenders and invite providers, you need the institution plan.",
+            "note": "You can review offers received on your current tenders at any time.",
+            "subscribe": "Subscribe now",
+            "later": "Later"
+        },
+        "subscribeModal": {
+            "title": "Subscribe to the institution plan",
+            "subtitle": "Choose how you'd like to pay",
+            "plan": "Institution plan · 1 month",
+            "beforeTax": "Price before tax",
+            "vat": "VAT {{rate}}%",
+            "period": "Period: {{from}} – {{to}} · renewed manually each month, never charged without your approval.",
+            "method": "Payment method",
+            "options": {
+                "jawwalPay": {
+                    "title": "Jawwal Pay",
+                    "badge": "Instant",
+                    "desc": "Pay from your wallet with a code sent by SMS · activated instantly"
+                },
+                "bank": {
+                    "title": "Bank transfer",
+                    "badge": "Within 1 business day",
+                    "desc": "Transfer from your banking app and upload the receipt · activated after admin confirmation within one business day"
+                }
+            },
+            "continue": {
+                "jawwalPay": "Continue with Jawwal Pay",
+                "bank": "Continue with bank transfer"
+            },
+            "secure": "Secure payment · we don't store the payment code, and never charge without your approval"
+        },
+        "jawwal": {
+            "phone": {
+                "title": "Pay with Jawwal Pay",
+                "label": "Jawwal Pay wallet number",
+                "hint": "Filled from your last payment; it may differ from your account number.",
+                "invalid": "Enter a valid wallet number starting with 059 or 056 (10 digits).",
+                "submit": "Send code"
+            },
+            "otp": {
+                "title": "Enter the code sent to",
+                "desc": "It arrived by SMS from Jawwal Pay.",
+                "label": "Verification code",
+                "submit": "Confirm payment",
+                "changeNumber": "Change number",
+                "resend": "Send a new code",
+                "resendIn": "Send a new code in",
+                "wrong_one": "Incorrect code. 1 attempt left",
+                "wrong_other": "Incorrect code. {{count}} attempts left",
+                "attemptsNote": "After {{count}} wrong attempts the payment is cancelled and you start again from the wallet number.",
+                "cancelled": "The payment was cancelled after {{count}} wrong attempts. Check the wallet number and request a new code."
+            },
+            "otherMethod": "Choose another method",
+            "confirming": {
+                "title": "Confirming payment...",
+                "desc": "Waiting for Jawwal Pay to confirm. Please don't close this page.",
+                "note": "Confirmation usually takes a few seconds.",
+                "slow": "Confirmation is taking longer than usual. We'll notify you once the payment is confirmed, and you can close this window."
+            },
+            "success": {
+                "title": "Your subscription is active",
+                "period": "Period: {{from}} – {{to}}",
+                "invoice": "Invoice",
+                "invoiceSent": "was sent to your email",
+                "newTender": "Publish a new tender",
+                "mySubscription": "Go to my subscription"
+            },
+            "failed": {
+                "title": "Payment couldn't be completed",
+                "desc": "Try again or use a bank transfer.",
+                "retry": "Try again",
+                "bank": "Pay by bank transfer"
+            },
+            "wallet": {
+                "low": {
+                    "title": "Your Jawwal Pay balance isn't enough for the subscription",
+                    "desc": "Top up your wallet with at least {{amount}} and try again, or pay by bank transfer."
+                },
+                "none": {
+                    "title": "No active Jawwal Pay wallet for this number",
+                    "desc": "Check the number {{number}} or use another wallet number, or pay by bank transfer."
+                }
+            },
+            "unavailable": {
+                "title": "Jawwal Pay is currently unavailable",
+                "desc": "You can pay by bank transfer now, or try again later.",
+                "option": "Jawwal Pay · currently unavailable"
+            }
+        }
+    },
+    "bankPayment": {
+        "breadcrumb": "Breadcrumb",
+        "crumb": "Bank payment",
+        "title": "Pay by bank transfer",
+        "subtitle": "3 steps from your banking app, then we activate your subscription after admin confirmation within one business day.",
+        "stepLabel": "Step {{n}}",
+        "steps": {
+            "transfer": "Transfer the amount",
+            "reference": "Add the code to the transfer note",
+            "receipt": "Upload the receipt and send"
+        },
+        "amount": "₪{{value}}",
+        "copy": "Copy",
+        "copied": "Copied",
+        "transfer": {
+            "title": "Transfer {{amount}} from your banking app to this account"
+        },
+        "account": {
+            "bank": "Bank",
+            "name": "Account name",
+            "iban": "IBAN",
+            "amount": "Exact amount",
+            "bankName": "Bank of Palestine",
+            "accountName": "Sanaa Digital Solutions"
+        },
+        "reference": {
+            "title": "Add this code to the transfer note",
+            "copy": "Copy code"
+        },
+        "receipt": {
+            "title": "Upload the receipt image",
+            "cta": "Drag the receipt image here or choose from your device",
+            "hint": "PNG, JPG or PDF · up to {{max}} MB · make sure the amount and the code",
+            "hintEnd": "are clearly visible",
+            "change": "Change image",
+            "remove": "Remove",
+            "badType": "The file must be PNG, JPG or PDF",
+            "tooBig": "The file is larger than {{max}} MB",
+            "uploaded": "Uploaded"
+        },
+        "notes": {
+            "transfer": "Transfer the exact amount; any difference delays confirmation.",
+            "reference": "Without the code we can't link the transfer to your subscription.",
+            "receipt": "We confirm the transfer within one business day, and your subscription starts from that moment.",
+            "receiptFirst": "Upload the receipt image first to enable sending."
+        },
+        "next": "Next",
+        "submit": "Send receipt",
+        "sentModal": {
+            "title": "Receipt sent successfully",
+            "desc": "We received the transfer receipt",
+            "descEnd": ", and it's now under review.",
+            "now": "Now · {{date}} · {{time}}",
+            "steps": {
+                "sent": {
+                    "title": "Receipt sent"
+                },
+                "review": {
+                    "title": "Admin review",
+                    "meta": "In progress — within one business day"
+                },
+                "activate": {
+                    "title": "Subscription activated",
+                    "meta": "Right after confirmation; you'll get a “Transfer confirmed” message"
+                }
+            },
+            "expiry": "If the transfer isn't confirmed within 72 hours, the request is cancelled and you can try again.",
+            "close": "Close"
+        },
+        "failedModal": {
+            "title": "Couldn't send the receipt",
+            "desc": "The connection dropped during upload and the receipt wasn't sent. Nothing changed in your request.",
+            "hint": "Check your connection, and make sure the file is JPG, PNG or PDF and under 10MB.",
+            "retry": "Try again",
+            "close": "Close"
+        },
+        "pending": {
+            "title": "Your transfer is under review",
+            "reference": "Reference code",
+            "amount": "Amount",
+            "sentAt": "Sent",
+            "when": "{{date}} · {{time}}",
+            "note": "We confirm the transfer within one business day and notify you right away. If it isn't confirmed within 72 hours, the request is cancelled.",
+            "viewReceipt": "View receipt",
+            "receiptGone": "The receipt can only be viewed in the same session until it's connected to the server"
+        },
+        "rejected": {
+            "title": "Transfer rejected",
+            "reasonLabel": "Reason",
+            "reasons": {
+                "amount": "The receipt shows ₪{{paid}} instead of ₪{{amount}}.",
+                "unclear": "The receipt image isn't clear.",
+                "missingCode": "The reference code is missing from the transfer note.",
+                "notReceived": "The transfer didn't reach our account."
+            },
+            "resend": "Send a new receipt",
+            "otherMethod": "Choose another method"
+        },
+        "expired": {
+            "title": "Transfer window expired",
+            "desc": "Transfer",
+            "descEnd": "wasn't confirmed within {{hours}} hours, so the request was cancelled. Nothing was charged to your account on the platform.",
+            "again": "Subscribe again"
+        },
+        "duplicate": {
+            "title": "You have a bank transfer under review",
+            "desc": "You can't send another transfer until we review the current one.",
+            "viewCurrent": "View current transfer"
         }
     }
 }

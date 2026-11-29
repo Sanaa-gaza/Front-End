@@ -1,12 +1,14 @@
 import React, { useState } from "react";
-import { Route, Routes, matchPath, useLocation, useNavigate } from "react-router-dom";
+import { Route, Routes, matchPath, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Briefcase, ChevronLeft, CircleDollarSign, House, UserRound, Wallet } from "lucide-react";
+import { Briefcase, ChevronLeft, CircleDollarSign, Clock, House, UserRound, Wallet } from "lucide-react";
 import { ClipboardLines, SquareTrendingUp } from "../../../components/dashboard/navIcons";
 import RequireRole from "../../../components/dashboard/RequireRole";
 import DashboardLayout from "../../../components/dashboard/DashboardLayout";
 import ComingSoon from "../../../components/dashboard/ComingSoon";
-import InstitutionSubscription from "./InstitutionSubscription";
+import InstitutionSubscription, { CenteredDialog } from "./InstitutionSubscription";
+import { isTrialExpired, markTrialEndedSeen, wasTrialEndedSeen } from "./subscriptionData";
+import InstitutionBankPayment from "./InstitutionBankPayment";
 import InstitutionHome from "./InstitutionHome";
 import InstitutionTenders from "./InstitutionTenders";
 import InstitutionTenderDetails from "./InstitutionTenderDetails";
@@ -62,6 +64,41 @@ function InstitutionChats() {
  * لوحة تحكم المؤسسة — كل صفحاتها بتنعرض جوا نفس الهيكل (قائمة جانبية + شريط علوي).
  * الصفحات اللي لسا ما انبنت بتعرض "قيد الإنشاء".
  */
+/** بتظهر مرة وحدة عند أول دخول بعد انتهاء الشهر المجاني من غير دفع */
+function TrialEndedNotice() {
+    const { t } = useTranslation("institutionDashboard");
+    const navigate = useNavigate();
+    const { pathname } = useLocation();
+    const [params] = useSearchParams();
+    // ⚠️ "مشترك أو لا" لسا مش من السيرفر — بنعتمد على تاريخ الشهر المجاني (والمعاينة ?trial=expired بتفرض ظهورها)
+    const [open, setOpen] = useState(
+        () => isTrialExpired(params) && (params.get("trial") === "expired" || !wasTrialEndedSeen()) && !pathname.startsWith(`${BASE}/subscription`)
+    );
+    if (!open) return null;
+    const n = "subscription.trialEndedNotice";
+
+    const close = () => {
+        markTrialEndedSeen();
+        setOpen(false);
+    };
+    return (
+        <CenteredDialog
+            icon={Clock}
+            title={t(`${n}.title`)}
+            body={t(`${n}.body`)}
+            note={t(`${n}.note`)}
+            primary={t(`${n}.subscribe`)}
+            onPrimary={() => {
+                close();
+                navigate(`${BASE}/subscription`);
+            }}
+            secondary={t(`${n}.later`)}
+            onSecondary={close}
+            onClose={close}
+        />
+    );
+}
+
 export default function InstitutionDashboard() {
     const { t } = useTranslation("institutionDashboard");
     const { pathname } = useLocation();
@@ -165,9 +202,11 @@ export default function InstitutionDashboard() {
                     <Route path="providers" element={<InstitutionProviders />} />
                     <Route path="providers/:providerId" element={<InstitutionProviderProfile />} />
                     <Route path="subscription" element={<InstitutionSubscription />} />
+                    <Route path="subscription/bank" element={<InstitutionBankPayment />} />
                     <Route path="settings" element={<InstitutionSettings />} />
                     <Route path="*" element={<ComingSoon homePath={BASE} />} />
                 </Routes>
+                <TrialEndedNotice />
             </DashboardLayout>
         </RequireRole>
     );
