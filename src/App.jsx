@@ -4,6 +4,7 @@ import { HashRouter, Routes, Route } from "react-router-dom";
 
 import Home from "./pages/general/Home";
 import RoleSelection from "./pages/general/RoleSelection";
+import AccountReview from "./pages/general/AccountReview";
 import NotFound from "./pages/general/NotFound";
 import About from "./pages/general/About";
 import Contact from "./pages/general/Contact";
@@ -48,6 +49,7 @@ export default function App() {
         <Route path="/craftsmen/:craftsmanKey" element={<CraftsmanProfile />} />
         <Route path="/chats" element={<Chats />} />
         <Route path="/get-started" element={<RoleSelection />} />
+        <Route path="/account-review" element={<AccountReview />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/dashboard/institution/*" element={<InstitutionDashboard />} />
         <Route path="/dashboard/craftsman/*" element={<CraftsmanDashboard />} />

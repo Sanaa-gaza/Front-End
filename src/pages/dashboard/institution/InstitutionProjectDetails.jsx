@@ -396,9 +396,9 @@ function ExecutionView({ project, provider }) {
     };
 
     return (
-        <div className="grid items-start gap-5 lg:grid-cols-[270px_minmax(0,1fr)]">
-            {/* العمود الجانبي: المقاول + الميزانية */}
-            <aside className="flex flex-col gap-4">
+        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_270px]">
+            {/* العمود الجانبي: المقاول + الميزانية — على اليسار، والتبويبات (المهام) على اليمين */}
+            <aside className="flex flex-col gap-4 lg:order-last">
                 <section className={`${card} p-5`}>
                     <div className="flex items-center justify-between gap-2">
                         <h2 className="text-[14px] font-bold text-[#1E293B]">{t(`${e}.contractor.title`)}</h2>

@@ -6,7 +6,7 @@ import FormAlert from "../../components/FormAlert";
 import useLangDir from "../../hooks/useLangDir";
 import { verifyEmail, resendCode } from "../../api/endpoints";
 import { parseApiError } from "../../api/errors";
-import { saveAuth, getPendingVerification, clearPendingVerification, homePathForRole } from "../../api/session";
+import { saveAuth, getPendingVerification, clearPendingVerification, nextPathForUser } from "../../api/session";
 
 const OTP_LENGTH = 6;
 const TIMER_SECONDS = 3 * 60;
@@ -164,7 +164,8 @@ export default function VerificationCode() {
             } else {
                 saveAuth(res.data);
                 clearPendingVerification();
-                next = homePathForRole(res.data.user?.role);
+                // الحرفي/المؤسسة/المقاول بيروحوا لشاشة "قيد المراجعة" لحد موافقة الأدمن (US-04 السيناريو 2)
+                next = nextPathForUser(res.data.user);
             }
             setVerified(true);
             setTimeout(() => navigate(next), 1500);

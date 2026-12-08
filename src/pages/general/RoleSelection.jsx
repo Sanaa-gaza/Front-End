@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { getStoredUser, getToken, nextPathForUser, setEntryMode } from "../../api/session";
 
 export default function RoleSelection() {
     const navigate = useNavigate();
@@ -10,6 +11,18 @@ export default function RoleSelection() {
     useEffect(() => {
         setFlip("in");
     }, []);
+
+    // عنده جلسة → ما بنعرض الشاشة، بنوديه لواجهة دوره (أو شاشة المراجعة) — US-01
+    useEffect(() => {
+        const user = getStoredUser();
+        if (getToken() && user) navigate(nextPathForUser(user), { replace: true });
+    }, [navigate]);
+
+    // بنحفظ الدور المختار محلياً للزيارات الجاية
+    const pick = (role, path) => {
+        setEntryMode(role);
+        goTo(path);
+    };
 
     // مزامنة اتجاه الصفحة (RTL/LTR) مع اللغة الحالية
     useEffect(() => {
@@ -59,7 +72,7 @@ export default function RoleSelection() {
                             title={t("client.title")}
                             description={t("client.desc")}
                             buttonLabel={t("client.btn")}
-                            onClick={() => goTo("/signup")}
+                            onClick={() => pick("customer", "/signup")}
                         />
 
                         <RoleCard
@@ -68,7 +81,7 @@ export default function RoleSelection() {
                             title={t("craftsman.title")}
                             description={t("craftsman.desc")}
                             buttonLabel={t("craftsman.btn")}
-                            onClick={() => goTo("/craftsman-signup")}
+                            onClick={() => pick("craftsman", "/craftsman-signup")}
                         />
 
                         <RoleCard
@@ -77,7 +90,7 @@ export default function RoleSelection() {
                             title={t("contractor.title")}
                             description={t("contractor.desc")}
                             buttonLabel={t("contractor.btn")}
-                            onClick={() => goTo("/contractor-signup")}
+                            onClick={() => pick("contractor", "/contractor-signup")}
                         />
 
                         <RoleCard
@@ -86,7 +99,7 @@ export default function RoleSelection() {
                             title={t("institution.title")}
                             description={t("institution.desc")}
                             buttonLabel={t("institution.btn")}
-                            onClick={() => goTo("/institution-signup")}
+                            onClick={() => pick("institution", "/institution-signup")}
                         />
                     </div>
 

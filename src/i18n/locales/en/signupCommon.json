@@ -48,5 +48,41 @@
     "uploading": "Uploading files...",
     "idNumberInvalid": "ID number must be exactly 9 digits",
     "teamSizeInvalid": "Please enter a whole number greater than zero",
-    "institutionArea": "Institution Address"
+    "institutionArea": "Institution Address",
+    "accountLocked": "Your account is temporarily locked for 15 minutes after 5 failed login attempts. Please try again later.",
+    "accountReview": {
+        "roles": {
+            "craftsman": "craftsman",
+            "institution": "institution",
+            "contractor": "contractor"
+        },
+        "submittedOn": "Submitted on:",
+        "reasonLabel": "Reason",
+        "noReason": "No reason was given. Contact support for details.",
+        "logout": "Log out",
+        "pending": {
+            "title": "Your account is under review",
+            "desc": "We received your {{role}} account details and the admin team is reviewing them. We'll notify you by email and in the app once a decision is made.",
+            "note": "Until approval you can only browse your profile; receiving requests, publishing opportunities and submitting offers are for verified accounts.",
+            "action": "Go to my profile"
+        },
+        "rejected": {
+            "title": "Verification request rejected",
+            "desc": "The admin team reviewed your account details and didn't approve them. Correct the required details and resubmit them for review.",
+            "action": "Edit details and resubmit"
+        },
+        "draft": {
+            "title": "Complete your account details",
+            "desc": "Your registration isn't complete yet. Complete the missing details so we can send your account for review.",
+            "action": "Complete registration"
+        },
+        "suspended": {
+            "title": "Your account is suspended",
+            "desc": "The admin team suspended your account for violating the platform rules. Contact support to reactivate it."
+        },
+        "approved": {
+            "title": "Your account is verified",
+            "desc": "Redirecting you to your dashboard..."
+        }
+    }
 }

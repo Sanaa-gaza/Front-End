@@ -6,7 +6,7 @@ import FormAlert from "./FormAlert";
 import { getEmailError } from "../utils/validators";
 import { login } from "../api/endpoints";
 import { parseApiError } from "../api/errors";
-import { saveAuth, setPendingVerification, homePathForRole } from "../api/session";
+import { saveAuth, setPendingVerification, nextPathForUser, setEntryMode } from "../api/session";
 
 export default function LoginForm({
     signupPath = "/signup",
@@ -58,14 +58,21 @@ export default function LoginForm({
         try {
             const res = await login(email.trim(), password, rememberMe);
             saveAuth(res.data, rememberMe);
-            // نفس الطلب لكل صفحات الدخول، والتوجيه حسب نوع الحساب الراجع من السيرفر
-            navigate(homePathForRole(res.data.user?.role));
+            // دور السيرفر بيغلب الدور المختار محلياً (US-01)
+            if (res.data.user?.role) setEntryMode(res.data.user.role);
+            // نفس الطلب لكل صفحات الدخول؛ الحساب اللي لسا ما انوافق عليه بيروح لشاشة المراجعة (US-02)
+            navigate(nextPathForUser(res.data.user));
         } catch (err) {
             const { status, message, data } = parseApiError(err);
             // الحساب مش مفعّل: السيرفر بعت كود جديد، بنوديه على صفحة التحقق
             if (status === 403 && data?.requires_verification) {
                 setPendingVerification(data.email || email.trim(), "register", "/dashboard");
                 navigate("/verification-code");
+                return;
+            }
+            // قفل مؤقت بعد 5 محاولات فاشلة (US-02) — 429 / 423
+            if (status === 429 || status === 423) {
+                setServerError(message || t("signupCommon:accountLocked"));
                 return;
             }
             setServerError(message || t("signupCommon:networkError"));
