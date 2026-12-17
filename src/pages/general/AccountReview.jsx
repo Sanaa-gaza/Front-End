@@ -26,6 +26,9 @@ export default function AccountReview() {
     // ما في جلسة → صفحة الدخول
     useEffect(() => {
         if (!getToken()) navigate("/login", { replace: true });
+        // المؤسسة (والحساب الموثّق) ما إلهم هالشاشة → لوحتهم مباشرة
+        const stored = getStoredUser();
+        if (stored && !needsReview(stored)) navigate(homePathForRole(stored.role), { replace: true });
     }, [navigate]);
 
     // نحدّث الحالة من السيرفر (الأدمن ممكن يكون وافق أو رفض من آخر دخول) — GET /auth/me

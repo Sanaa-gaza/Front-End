@@ -989,7 +989,7 @@
         "currentStage": {
             "start": "Current stage: execution start",
             "executing": "Current stage: in progress",
-            "delivery": "Current stage: handover review",
+            "delivery": "Delivered",
             "accepted": "Project handed over"
         },
         "stages": {
@@ -1233,12 +1233,10 @@
             "payment": {
                 "title": "Payment due to workers",
                 "final": "Final payment",
-                "locked": "Release is allowed after your institution approves the handover.",
-                "released": "The final payment has been released."
+                "external": "Payment is made directly between your institution and the workers outside the platform; the amount is shown for reference only.",
+                "settle": "Handover approved. Pay the final payment to the workers directly according to the agreed payment terms."
             },
             "requestMore": "Request completion from workers",
-            "requestPlaceholder": "Write what the workers need to complete before handover...",
-            "requestSend": "Send request",
             "requestSent": "Completion request sent to {{provider}}.",
             "approve": "Approve final handover",
             "remaining_one": "1 item left to review before approval is enabled.",
@@ -1270,12 +1268,86 @@
                 "schedule": "Schedule inspection",
                 "change": "Change inspection date",
                 "empty": "The institution hasn't recorded the inspection result yet",
-                "emptyHint": "Set an inspection date, then record notes and the acceptance decision.",
-                "scheduled": "Inspection date: {{date}}",
-                "scheduledHint": "Record notes and the acceptance decision after the inspection.",
-                "saved": "Inspection scheduled and workers notified."
+                "emptyHint": "Set the inspection date, then record the notes and the acceptance committee decision.",
+                "scheduled": "Inspection: {{date}}",
+                "scheduledHint": "The date and place were sent to {{provider}}. Record the notes and the acceptance decision after the inspection.",
+                "saved": "Inspection date and place set, and the worker notified.",
+                "openMap": "Open location on the map",
+                "modal": {
+                    "title": "Schedule the inspection",
+                    "subtitle": "Set when and where to meet the worker to inspect the works.",
+                    "close": "Close",
+                    "date": "Inspection date",
+                    "datePlaceholder": "Choose a date",
+                    "time": "Time",
+                    "place": "Meeting place",
+                    "placeHint": "The worker will see the location with a link that opens the map.",
+                    "note": "Note for the worker",
+                    "optional": "(optional)",
+                    "notePlaceholder": "e.g. Meet at the main gate; please bring the as-built drawings...",
+                    "cancel": "Cancel",
+                    "save": "Save appointment"
+                }
             },
-            "acceptedFlash": "The project's final handover was approved."
+            "acceptedFlash": "The project's final handover was approved.",
+            "dialog": {
+                "close": "Close",
+                "cancel": "Cancel"
+            },
+            "requestModal": {
+                "title": "Request completion from workers",
+                "subtitle": "Select what {{provider}} must complete before the handover is approved.",
+                "itemsTitle": "Select what to complete",
+                "items": {
+                    "fixNotes": "Address the inspection notes",
+                    "remainingWork": "Complete remaining work on site"
+                },
+                "notes": "Required notes",
+                "notesPlaceholder": "Explain what must be delivered or fixed before approving the handover...",
+                "deadline": "Deadline to complete",
+                "deadlines": {
+                    "48h": "Within 48 hours",
+                    "3d": "Within 3 days",
+                    "week": "Within a week",
+                    "2weeks": "Within two weeks"
+                },
+                "send": "Send completion request"
+            },
+            "approveModal": {
+                "title": "Approve final handover",
+                "subtitle": "Review the impact before approving the project handover.",
+                "effectsTitle": "What happens after approval?",
+                "effects": {
+                    "completed": {
+                        "title": "Close the project as completed",
+                        "desc": "The project and its tender are closed and added to completed work."
+                    },
+                    "payment": {
+                        "title": "Settle the final payment",
+                        "desc": "Made directly between your institution and the workers outside the platform, as agreed."
+                    }
+                },
+                "confirm": "I confirm receiving the works and their compliance with the contract",
+                "confirmDesc": "I reviewed the documents and the inspection result; the approval can't be undone once confirmed.",
+                "confirmBtn": "Confirm approval"
+            },
+            "approvedBtn": "Handover approved"
+        },
+        "internalNotes": {
+            "title": "Internal note",
+            "hint": "Visible to your team only; the provider can't see it.",
+            "placeholder": "Add a note for the follow-up team...",
+            "save": "Save note",
+            "meta": "You · today {{time}}"
+        },
+        "deliveryHeader": {
+            "label": "Final handover request",
+            "title": "Final handover review",
+            "desc": "Review what the workers delivered and record the institution's notes before approving the handover.",
+            "project": "Project",
+            "doneLabel": "Completed project",
+            "doneTitle": "Project handed over",
+            "doneDesc": "Your institution approved the final handover. You can review the documents and the inspection at any time."
         }
     },
     "startRequest": {

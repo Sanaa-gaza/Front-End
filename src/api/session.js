@@ -70,8 +70,15 @@ export function accountStatus(user) {
     return String(user.status || "").toLowerCase() === "approved" ? "approved" : "pending";
 }
 
-/** الحساب لسا ما انوافق عليه (أو موقوف) → شاشة المراجعة بدل اللوحة */
-export const needsReview = (user) => accountStatus(user) !== "approved";
+/**
+ * الحساب لسا ما انوافق عليه (أو موقوف) → شاشة المراجعة بدل اللوحة.
+ * المؤسسة: بتدخل لوحتها دايماً وفيها تنبيه التوثيق (شاشة المراجعة بس لو موقوفة).
+ */
+export const needsReview = (user) => {
+    const status = accountStatus(user);
+    if (user?.role === "institution") return status === "suspended";
+    return status !== "approved";
+};
 
 /** وين يروح المستخدم بعد الدخول أو التحقق (US-01، US-02) */
 export function nextPathForUser(user) {
